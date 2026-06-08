@@ -10,19 +10,16 @@ import {
 } from 'recharts'
 import { followersData } from '../data/mockData'
 
-function FollowersChart() {
-  return (
-    <div style={{
-      background: '#fff',
-      border: '1px solid #eee',
-      borderRadius: '10px',
-      padding: '1.25rem',
-    }}>
-      <p style={{ fontWeight: '500', marginBottom: '4px' }}>Crescimento de seguidores</p>
-      <p style={{ fontSize: '12px', color: '#888', marginBottom: '1rem' }}>Total por semana</p>
+function FollowersChart({ filtro }) {
+  const dados = followersData[filtro]
 
-      <ResponsiveContainer width="100%" height={200}>
-        <LineChart data={followersData}>
+  return (
+    <div style={{ background: '#fff', border: '1px solid #eee', borderRadius: '10px', padding: '1.25rem' }}>
+      <p style={{ fontWeight: '500', marginBottom: '4px', fontSize: '14px' }}>Seguidores por período</p>
+      <p style={{ fontSize: '12px', color: '#888', marginBottom: '1rem' }}>Total por período</p>
+
+      <ResponsiveContainer key={filtro} width="99%" height={200}>
+        <LineChart data={dados}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
           <XAxis dataKey="semana" tick={{ fontSize: 11 }} />
           <YAxis tick={{ fontSize: 11 }} />
