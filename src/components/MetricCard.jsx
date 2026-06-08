@@ -15,7 +15,7 @@ function MetricCard({ icon, label, value, delta }) {
         ↑ {delta} vs período anterior
       </p>
     </div>
-  );
+  )
 }
 
-export default MetricCard;
+export default MetricCard
